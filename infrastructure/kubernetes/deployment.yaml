@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smart-grid-dashboard
+  labels:
+    app: telemetry-ui
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: telemetry-ui
+  template:
+    metadata:
+      labels:
+        app: telemetry-ui
+  spec:
+    containers:
+    - name: dashboard
+      image: smart-grid-frontend:latest
+      ports:
+      - containerPort: 8501

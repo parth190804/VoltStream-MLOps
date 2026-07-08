@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: energy_forecasting_db
+    environment:
+      POSTGRES_USER: energy_admin
+      POSTGRES_PASSWORD: admin_password
+      POSTGRES_DB: energy_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - energy_network
+
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    container_name: energy_backend
+    volumes:
+      - ./backend:/app/backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://energy_admin:admin_password@db:5432/energy_db
+    depends_on:
+      - db
+    networks:
+      - energy_network
+
+networks:
+  energy_network:
+    driver: bridge
+
+volumes:
+  postgres_data:

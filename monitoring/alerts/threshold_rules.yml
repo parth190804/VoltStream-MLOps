@@ -1,0 +1,10 @@
+groups:
+  - name: smart-grid-alerts
+    rules:
+      - alert: HighInferenceLatency
+        expr: inference_latency_ms > 500
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High MLOps backend inference latency detected on production node"
